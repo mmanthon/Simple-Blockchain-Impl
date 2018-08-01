@@ -25,7 +25,7 @@ class AsyncpgDBClient(BaseDBAsyncClient):
         self.password = password
         self.database = database
         self.host = host
-        self.port = port
+        self.port = int(port)  # make sure port is int type
 
         self.dsn = self.DSN_TEMPLATE.format(
             user=self.user,
